@@ -1,0 +1,48 @@
+/* Theme tokens arrive from the host as CSS custom properties; each var() has a fallback. */
+:root { color-scheme: light dark; }
+body {
+  margin: 0; padding: 12px;
+  font: 13px/1.4 var(--sans, system-ui, sans-serif);
+  background: var(--bg, #fff); color: var(--text, #1a1a1a);
+}
+input, select, button {
+  font: inherit; color: inherit;
+  background: var(--panel, #f6f6f6);
+  border: 1px solid var(--border, #ccc); border-radius: var(--r-sm, 4px);
+  padding: 4px 6px;
+}
+button { cursor: pointer; background: var(--brand, #3b5bdb); color: #fff; border-color: transparent; }
+.status { min-height: 1.4em; margin: 6px 0; color: var(--muted, #666); }
+.status.error { color: var(--fail, #c92a2a); }
+
+/* board */
+.create { display: flex; flex-wrap: wrap; gap: 6px; }
+.create #title { flex: 1 1 160px; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+.column { background: var(--panel, #f6f6f6); border-radius: var(--r-md, 6px); padding: 8px; }
+.column h2 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; color: var(--muted, #666); }
+.card {
+  background: var(--bg, #fff); border: 1px solid var(--border, #ddd);
+  border-radius: var(--r-sm, 4px); padding: 6px 8px; margin-bottom: 6px;
+}
+.card h3 { margin: 0; font-size: 13px; }
+.card .meta { margin: 2px 0 6px; color: var(--muted, #666); font-size: 12px; }
+.card select { width: 100%; }
+.column.planned { border-top: 3px solid var(--muted, #868e96); }
+.column.active { border-top: 3px solid var(--brand, #3b5bdb); }
+.column.done { border-top: 3px solid var(--ok, #2f9e44); }
+.column.blocked { border-top: 3px solid var(--fail, #c92a2a); }
+
+/* timeline */
+.axis { display: flex; justify-content: space-between; margin-left: 30%; margin-right: 80px; color: var(--muted, #666); font-size: 11px; }
+.row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.row .label { flex: 0 0 30%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .due { flex: 0 0 72px; color: var(--muted, #666); font: 11px var(--mono, monospace); }
+.track { position: relative; flex: 1; height: 14px; background: var(--panel, #f1f3f5); border-radius: var(--r-sm, 4px); }
+.bar { height: 100%; border-radius: var(--r-sm, 4px); }
+.bar.planned { background: var(--muted, #868e96); }
+.bar.active { background: var(--brand, #3b5bdb); }
+.bar.done { background: var(--ok, #2f9e44); }
+.bar.blocked { background: var(--fail, #c92a2a); }
+.today { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--warn, #f08c00); }
+.empty { color: var(--muted, #666); }

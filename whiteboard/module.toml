@@ -1,0 +1,16 @@
+name = "whiteboard"
+version = "0.1.0"
+description = "A shared whiteboard: draw together live, with every finished stroke kept for the next visit."
+agent_instructions = "AGENTS.md"
+permissions = ["collections:read", "collections:write", "realtime"]
+
+[[collections]]
+name = "strokes"
+description = "One document per finished stroke: its points in board coordinates (1600 by 1000), colour and width."
+schema = "schemas/stroke.json"
+
+[[views]]
+id = "board"
+slot = "canvas"
+title = "Whiteboard"
+entry = "ui/whiteboard.html"

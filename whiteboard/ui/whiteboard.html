@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Whiteboard</title>
+  <link rel="stylesheet" href="whiteboard.css">
+</head>
+<body>
+  <header class="tools">
+    <div id="palette" class="palette" role="group" aria-label="Colour"></div>
+    <label>Width <select id="width"></select></label>
+    <p id="status" class="status" role="status"></p>
+  </header>
+  <div id="stage" class="stage">
+    <canvas id="ink"></canvas>
+    <canvas id="overlay"></canvas>
+  </div>
+  <script src="arcane.js"></script>
+  <script src="whiteboard.js"></script>
+</body>
+</html>
