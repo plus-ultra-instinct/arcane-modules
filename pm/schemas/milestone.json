@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "milestone",
+  "type": "object",
+  "required": ["title", "status", "due", "owner"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "status": { "enum": ["planned", "active", "done", "blocked"] },
+    "due": { "type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "owner": { "type": "string", "maxLength": 200 },
+    "env_id": { "type": "string" }
+  },
+  "additionalProperties": false
+}

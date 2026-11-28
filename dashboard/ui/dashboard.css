@@ -1,0 +1,36 @@
+/* Theme tokens arrive from the host as CSS custom properties; each var() has a fallback. */
+:root { color-scheme: light dark; }
+body {
+  margin: 0; padding: 12px;
+  font: 13px/1.4 var(--sans, system-ui, sans-serif);
+  background: var(--bg, #fff); color: var(--text, #1a1a1a);
+}
+h2 { font-size: 12px; text-transform: uppercase; color: var(--muted, #666); margin: 14px 0 4px; }
+.bar { display: flex; align-items: center; gap: 10px; }
+.toggle button {
+  font: inherit; color: inherit; cursor: pointer;
+  background: var(--panel, #f1f3f5); border: 1px solid var(--border, #ccc); padding: 3px 8px;
+}
+.toggle button:first-child { border-radius: var(--r-sm, 4px) 0 0 var(--r-sm, 4px); }
+.toggle button:last-child { border-radius: 0 var(--r-sm, 4px) var(--r-sm, 4px) 0; }
+.toggle button[aria-pressed="true"] { background: var(--brand, #3b5bdb); color: #fff; }
+.status { margin: 0; color: var(--muted, #666); font-size: 12px; }
+.status.error { color: var(--fail, #c92a2a); }
+.totals { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.total { background: var(--panel, #f6f6f6); border-radius: var(--r-md, 6px); padding: 6px 10px; }
+.total strong { display: block; font-size: 16px; }
+.total span { color: var(--muted, #666); font-size: 11px; }
+.chart { width: 100%; height: auto; display: block; }
+.chart .axis { stroke: var(--border, #ccc); }
+.chart .turns { fill: var(--brand, #3b5bdb); }
+.chart .failed { fill: var(--fail, #c92a2a); }
+.chart .duration { fill: var(--ok, #2f9e44); }
+.chart .label, .chart .empty { fill: var(--muted, #666); font-size: 10px; }
+.key { text-transform: none; font-weight: normal; }
+.sw { display: inline-block; width: 9px; height: 9px; margin: 0 3px 0 8px; border-radius: 2px; }
+.sw.turns { background: var(--brand, #3b5bdb); }
+.sw.failed { background: var(--fail, #c92a2a); }
+.models { list-style: none; padding: 0; margin: 0; }
+.models li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--border-soft, #eee); }
+.models .name { font-family: var(--mono, monospace); }
+.empty { color: var(--muted, #666); }

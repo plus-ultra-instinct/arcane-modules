@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Milestones</title>
+  <link rel="stylesheet" href="pm.css">
+</head>
+<body>
+  <!-- A div, not a form element: the frame is sandboxed without allow-forms, so a
+       form submit would be blocked (and logged) before any handler ran. -->
+  <div class="create" id="create">
+    <input id="title" placeholder="New milestone" maxlength="200" aria-label="Title">
+    <input id="owner" placeholder="Owner" maxlength="200" aria-label="Owner">
+    <input id="due" type="date" aria-label="Due date">
+    <select id="new-status" aria-label="Status"></select>
+    <button id="add" type="button">Add</button>
+  </div>
+  <p id="status" class="status" role="status"></p>
+  <main id="columns" class="columns"></main>
+  <script src="arcane.js"></script>
+  <script src="milestones.js"></script>
+  <script src="board.js"></script>
+</body>
+</html>

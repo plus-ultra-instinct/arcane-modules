@@ -1,0 +1,11 @@
+name = "dashboard"
+version = "0.1.0"
+description = "Turn metering for this Project: turns, failures, duration, cost and tokens per hour or day, with a per-model breakdown."
+agent_instructions = "AGENTS.md"
+permissions = ["platform:turns"]
+
+[[views]]
+id = "turns"
+slot = "rail"
+title = "Turns"
+entry = "ui/dashboard.html"

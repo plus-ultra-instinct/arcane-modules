@@ -1,0 +1,21 @@
+/* Theme tokens arrive from the host as CSS custom properties; each var() has a fallback. */
+html, body { height: 100%; }
+body {
+  margin: 0; display: flex; flex-direction: column;
+  font: 13px/1.4 var(--sans, system-ui, sans-serif);
+  background: var(--bg, #f1f3f5); color: var(--text, #1a1a1a);
+}
+.tools { display: flex; align-items: center; gap: 12px; padding: 6px 10px; }
+.palette { display: flex; gap: 4px; }
+.palette button {
+  width: 22px; height: 22px; padding: 0; cursor: pointer;
+  border: 2px solid var(--border, #ccc); border-radius: var(--r-pill, 999px);
+}
+.palette button[aria-pressed="true"] { border-color: var(--focus, var(--brand, #3b5bdb)); }
+select { font: inherit; }
+.status { margin: 0; color: var(--muted, #666); font-size: 12px; }
+.status.error { color: var(--fail, #c92a2a); }
+.stage { position: relative; flex: 1; min-height: 0; margin: 0 10px 10px; }
+.stage canvas { position: absolute; top: 0; left: 0; }
+#ink { background: #fff; box-shadow: 0 0 0 1px var(--border, #ddd); }
+#overlay { cursor: crosshair; touch-action: none; }

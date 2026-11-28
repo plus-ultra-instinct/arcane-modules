@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Turns</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="toggle" role="group" aria-label="Bucket">
+      <button id="hour" type="button" aria-pressed="false">48 h</button>
+      <button id="day" type="button" aria-pressed="true">30 d</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </header>
+  <section class="totals" id="totals"></section>
+  <h2>Turns per bucket <span class="key"><i class="sw turns"></i>turns <i class="sw failed"></i>failed</span></h2>
+  <svg id="turns-chart" class="chart" role="img" aria-label="Turns per bucket"></svg>
+  <h2>Duration <span class="key" id="dur-key"></span></h2>
+  <svg id="duration-chart" class="chart" role="img" aria-label="Duration per bucket"></svg>
+  <h2>Models</h2>
+  <ul id="models" class="models"></ul>
+  <script src="arcane.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

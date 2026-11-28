@@ -1,0 +1,24 @@
+name = "pm"
+version = "0.1.0"
+description = "Project milestones: a status board and a timeline over one shared milestones collection, kept live as people and agents update it."
+agent_instructions = "AGENTS.md"
+# realtime: events.subscribe answers 403 without it, and the board must
+# update live when an agent writes a milestone.
+permissions = ["collections:read", "collections:write", "realtime"]
+
+[[collections]]
+name = "milestones"
+description = "One document per milestone: title, status, due date, owner, and an optional Environment id."
+schema = "schemas/milestone.json"
+
+[[views]]
+id = "board"
+slot = "rail"
+title = "Milestones"
+entry = "ui/board.html"
+
+[[views]]
+id = "timeline"
+slot = "rail"
+title = "Timeline"
+entry = "ui/timeline.html"
