@@ -18,7 +18,7 @@ This page is a summary for module authors.
 sdk/arcane.js        the bridge SDK (canonical copy)
 pm/                  milestones: a board and a timeline (rail)
 dashboard/           turn metering charts (rail)
-whiteboard/          shared live drawing board (canvas)
+whiteboard/          shared live drawing board (rail)
 sdk/*.test.js test/  checks, run by `just test`; not part of any bundle
 ```
 
@@ -61,7 +61,10 @@ Permissions:
 | `platform:turns` | `platform.turns` |
 | `network:<host>` | names one host, as a lowercase DNS name (not used here) |
 
-Slots: `top-bar`, `rail`, `canvas`, `env-section`, `composer-action`.
+Slots: `top-bar`, `rail`, `canvas`, `env-section`, `composer-action`. A `rail`
+view gets its own left-rail tab; a `canvas` view replaces the platform's
+Environments screen, so only a module that means to take over that screen
+should declare it.
 
 Collection documents are validated against their JSON Schema (draft 2020-12).
 Formats are not asserted, so enforce a shape with `pattern`, as
@@ -137,9 +140,10 @@ follow the same version rules. `AGENTS.md` tells them what to do with them.
   `events.subscribe` answers 403 without it.
 - **dashboard**: `platform:turns` only. Turns, failures, duration, cost, tokens
   and a per-model breakdown, by hour (48 h) or day (30 d), re-read every 60 s.
-- **whiteboard**: `strokes` collection plus `realtime`. Live strokes and
-  cursors are broadcast about 15 times a second; each finished stroke is stored
-  as one document and replayed on load, page by page until every stroke is drawn.
+- **whiteboard**: `strokes` collection plus `realtime`. Opens as its own
+  rail tab. Live strokes and cursors are broadcast about 15 times a second;
+  each finished stroke is stored as one document and replayed on load, page by
+  page until every stroke is drawn.
 
 ## Install
 

@@ -8,6 +8,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const SRC = fs.readFileSync(path.join(__dirname, "..", "whiteboard", "ui", "whiteboard.js"), "utf8");
+const MANIFEST = fs.readFileSync(path.join(__dirname, "..", "whiteboard", "module.toml"), "utf8");
 
 // Load the board with `query` answering each collections.query call; resolves
 // once the load chain has settled.
@@ -48,6 +49,12 @@ async function load(query) {
 }
 
 const stroke = (id) => ({ id, data: { points: [[1, 2], [3, 4]], color: "#1a1a1a", width: 4 } });
+
+test("the board view opens in the rail, not the canvas", () => {
+  const viewsBlock = MANIFEST.slice(MANIFEST.indexOf('[[views]]'));
+  const slot = viewsBlock.match(/^\s*slot\s*=\s*"([^"]+)"/m);
+  assert.equal(slot[1], "rail");
+});
 
 test("pages through every stored stroke until next is null", async () => {
   const pages = {
