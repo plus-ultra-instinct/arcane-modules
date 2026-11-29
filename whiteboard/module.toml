@@ -11,6 +11,6 @@ schema = "schemas/stroke.json"
 
 [[views]]
 id = "board"
-slot = "canvas"
+slot = "rail"
 title = "Whiteboard"
 entry = "ui/whiteboard.html"
