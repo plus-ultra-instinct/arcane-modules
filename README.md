@@ -118,7 +118,7 @@ no pushed frames until it calls `events.subscribe`, once per load.
 
 | method | params | notes |
 |---|---|---|
-| `collections.query` | `collection`, `where` (field equality), `order` (`field` or `field:desc`), `limit` (100, max 500) | answers a list of documents; there is no cursor past 500 |
+| `collections.query` | `collection`, `where` (field equality), `order` (`field` or `field:desc`), `limit` (100, max 500), `page`, `after` | answers a list of documents; with `page: true` or an `after` cursor, `{documents, next}`, where `next` is the `after` for the following page and null on the last |
 | `collections.get` | `collection`, `id` | |
 | `collections.put` | `collection`, `id`, `data`, `version` | `version` 0 creates (409 if the id exists); the current version updates; a stale one is 409 |
 | `collections.delete` | `collection`, `id`, `version` | |
@@ -139,7 +139,7 @@ follow the same version rules. `AGENTS.md` tells them what to do with them.
   and a per-model breakdown, by hour (48 h) or day (30 d), re-read every 60 s.
 - **whiteboard**: `strokes` collection plus `realtime`. Live strokes and
   cursors are broadcast about 15 times a second; each finished stroke is stored
-  as one document and replayed on load. It reads one page of 500 strokes.
+  as one document and replayed on load, page by page until every stroke is drawn.
 
 ## Install
 
