@@ -279,6 +279,17 @@
 
   // ---- start: connect, subscribe, draw what is stored, then go live ----
 
+  // Every stored stroke, a page of 500 at a time until next is null. A bare
+  // list is an older platform that does not page: its single, final page.
+  function replay(after) {
+    var q = { collection: "strokes", limit: 500, page: true };
+    if (after) q.after = after;
+    return arcane.call("collections.query", q).then(function (result) {
+      rows(result).forEach(function (doc) { stored(doc.id, doc.data); });
+      if (!Array.isArray(result) && result && result.next) return replay(result.next);
+    });
+  }
+
   window.addEventListener("resize", layout);
   setInterval(drawCursors, 1000);
   layout();
@@ -290,15 +301,7 @@
     .then(function () {
       return arcane.call("events.subscribe", { types: ["module.document", "module.broadcast"] });
     })
-    .then(function () {
-      // ponytail: one page of 500; collections.query has no cursor or offset to page with.
-      return arcane.call("collections.query", { collection: "strokes", limit: 500 });
-    })
-    .then(function (result) {
-      var docs = rows(result);
-      docs.forEach(function (doc) { stored(doc.id, doc.data); });
-      if (docs.length >= 500) say("showing the first 500 strokes");
-    })
+    .then(function () { return replay(); })
     .catch(function (err) { say("load failed: " + why(err), true); })
     .then(function () {
       ready = true;
