@@ -130,3 +130,93 @@ test("on dispatches by event name; unsubscribe; a throwing handler does not stop
   assert.deepEqual(casts, [7]);
   assert.equal(t.errors.length, 2, "the throwing handler was reported, twice");
 });
+
+// What the host posts when its theme changes: the tokens sit under data.theme.
+const themeEvent = (theme) => ({ arcane: 1, event: "theme", data: { theme } });
+const NEXT = { "--brand": "#00ff00", "--bg": "#000000", color: "blue" };
+const NEXT_SET = [["--brand", "#00ff00"], ["--bg", "#000000"]];
+const INIT_SET = [["--brand", "#ff0000"]];
+
+test("a theme event after init sets the -- keys, with no handler registered", () => {
+  const t = load();
+  t.send(INIT);
+  t.send(themeEvent(NEXT));
+  assert.deepEqual(t.styles, [...INIT_SET, ...NEXT_SET]);
+});
+
+test("theme handlers run after the new values are set and get the same data", () => {
+  const t = load();
+  const seen = [];
+  t.send(INIT);
+  t.arcane.on("theme", () => { throw new Error("boom"); });
+  t.arcane.on("theme", (d) => seen.push({ d, styles: t.styles.slice() }));
+  const msg = themeEvent(NEXT);
+  t.send(msg);
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0].d, msg.data);
+  assert.deepEqual(seen[0].styles, [...INIT_SET, ...NEXT_SET]);
+  assert.equal(t.errors.length, 1);
+  assert.equal(t.errors[0][0], "arcane: handler for theme threw");
+});
+
+test("a theme event without a theme object changes nothing", async () => {
+  const t = load();
+  const seen = [];
+  t.send(INIT);
+  t.arcane.on("theme", (d) => seen.push(d));
+  t.send({ arcane: 1, event: "theme" });
+  t.send({ arcane: 1, event: "theme", data: null });
+  t.send({ arcane: 1, event: "theme", data: {} });
+  t.send(themeEvent(null));
+  t.send(themeEvent("--brand"));
+  t.send({ arcane: 1, event: "theme", data: { "--brand": "#123456" } });
+  assert.deepEqual(t.styles, INIT_SET);
+  assert.deepEqual({ ...(await t.arcane.connect()).theme }, INIT.data.theme);
+  assert.equal(seen.length, 6, "handlers still get the event, as before");
+  assert.equal(t.errors.length, 0);
+});
+
+test("a theme event from another source or without the arcane tag is ignored", async () => {
+  const t = load();
+  const seen = [];
+  t.send(INIT);
+  t.arcane.on("theme", (d) => seen.push(d));
+  t.send(themeEvent(NEXT), { postMessage() {} });
+  t.send({ event: "theme", data: { theme: NEXT } });
+  assert.deepEqual(t.styles, INIT_SET);
+  assert.deepEqual({ ...(await t.arcane.connect()).theme }, INIT.data.theme);
+  assert.deepEqual(seen, []);
+});
+
+test("a theme event before init is applied, does not answer connect, and init then wins", async () => {
+  const t = load();
+  let ctx = null;
+  t.arcane.connect().then((c) => { ctx = c; });
+  t.send(themeEvent(NEXT));
+  await tick();
+  assert.equal(ctx, null);
+  assert.deepEqual(t.styles, NEXT_SET);
+  t.send(INIT);
+  await tick();
+  assert.equal(ctx.installId, "i1");
+  assert.deepEqual(t.styles, [...NEXT_SET, ...INIT_SET]);
+  assert.deepEqual({ ...ctx.theme }, INIT.data.theme);
+});
+
+test("a first connect after a theme event answers the newest theme", async () => {
+  const t = load();
+  t.send(INIT);
+  t.send(themeEvent({ "--brand": "#111111" }));
+  t.send(themeEvent(NEXT));
+  assert.deepEqual({ ...(await t.arcane.connect()).theme }, NEXT);
+});
+
+test("a later connect carries the newest theme when connect was called before", async () => {
+  const t = load();
+  t.send(INIT);
+  const first = t.arcane.connect();
+  await first;
+  t.send(themeEvent(NEXT));
+  assert.equal(t.arcane.connect(), first, "same promise each call");
+  assert.deepEqual({ ...(await t.arcane.connect()).theme }, NEXT);
+});
