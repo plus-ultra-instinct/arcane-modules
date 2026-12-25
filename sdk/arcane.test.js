@@ -206,7 +206,7 @@ test("a theme event before init is applied, does not answer connect, and init th
 test("a first connect after a theme event answers the newest theme", async () => {
   const t = load();
   t.send(INIT);
-  t.send(themeEvent({ "--brand": "#111111" }));
+  t.send(themeEvent({ "--brand": "#111111", "--gone": "1" }));
   t.send(themeEvent(NEXT));
   assert.deepEqual({ ...(await t.arcane.connect()).theme }, NEXT);
 });
@@ -219,4 +219,15 @@ test("a later connect carries the newest theme when connect was called before", 
   t.send(themeEvent(NEXT));
   assert.equal(t.arcane.connect(), first, "same promise each call");
   assert.deepEqual({ ...(await t.arcane.connect()).theme }, NEXT);
+});
+
+test("a second init is ignored, so it cannot bring back an older theme", async () => {
+  const t = load();
+  t.send(INIT);
+  const ctx = await t.arcane.connect();
+  t.send(themeEvent(NEXT));
+  t.send(INIT);
+  assert.deepEqual(t.styles, [...INIT_SET, ...NEXT_SET]);
+  assert.equal(await t.arcane.connect(), ctx);
+  assert.deepEqual({ ...ctx.theme }, NEXT);
 });
