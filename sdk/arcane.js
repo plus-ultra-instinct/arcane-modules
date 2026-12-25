@@ -17,7 +17,7 @@
   "use strict";
 
   var ARCANE = 1;
-  var initData = null; // init.data, once the host has posted it
+  var current = null; // what connect() answers, from the moment the host has posted init
   var waiting = []; // resolvers of connect() calls made before init arrived
   var connected = null; // the one promise connect() always returns
   var pending = {}; // call id -> {resolve, reject}
@@ -66,12 +66,22 @@
     if (!msg || msg.arcane !== ARCANE) return;
 
     if (msg.event === "init") {
-      if (initData) return;
-      initData = msg.data || {};
-      applyTheme(initData.theme);
-      waiting.forEach(function (resolve) { resolve(context(initData)); });
+      if (current) return;
+      current = context(msg.data || {});
+      applyTheme(current.theme);
+      waiting.forEach(function (resolve) { resolve(current); });
       waiting = [];
       return;
+    }
+    // Applied here so that a view follows the host's theme without a handler,
+    // and before the handlers, so that they can read the new values.
+    if (msg.event === "theme") {
+      var theme = msg.data && msg.data.theme;
+      if (theme && typeof theme === "object") {
+        applyTheme(theme);
+        // Updated in place: connect() hands out this one object every time.
+        if (current) current.theme = theme;
+      }
     }
     if (msg.event) {
       dispatch(msg.event, msg.data);
@@ -92,7 +102,7 @@
   function connect() {
     if (!connected) {
       connected = new Promise(function (resolve) {
-        if (initData) resolve(context(initData));
+        if (current) resolve(current);
         else waiting.push(resolve);
       });
     }

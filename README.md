@@ -108,6 +108,7 @@ the reference copies). It defines `window.arcane`:
 arcane.connect().then(function (ctx) {
   // ctx: {installId, projectId, viewId, slot, envId, user, theme}
   // The host's theme tokens are already set as CSS custom properties.
+  // They follow the host's theme while the view is open.
   arcane.on("module.document", function (d) { /* d.collection, d.id, d.version, d.deleted, d.data */ });
   arcane.on("module.broadcast", function (d) { /* d.payload, d.from_user_id */ });
   return arcane.call("events.subscribe", { types: ["module.document", "module.broadcast"] });
@@ -115,6 +116,12 @@ arcane.connect().then(function (ctx) {
   return arcane.call("collections.query", { collection: "notes", limit: 500 });
 }).then(function (docs) { /* [{id, version, data, created_at, updated_at}] */ });
 ```
+
+When the host's theme changes, the SDK sets the new tokens, so CSS that uses
+`var()` follows with no code. A module that keeps a colour itself (a `<canvas>`)
+reads it again on the `theme` event, which arrives after the tokens are set:
+`arcane.on("theme", function (d) { /* d.theme: {"--name": "value"} */ });`.
+`ctx.theme` holds the newest tokens.
 
 `call` rejects with an `Error` carrying `.status` and `.message`. A view gets
 no pushed frames until it calls `events.subscribe`, once per load.
